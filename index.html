@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Asik SMA — Latihan Matematika Kelas 10-12</title>
+<meta name="description" content="Math Asik SMA: 90 latihan soal Matematika kelas 10-12 per topik dengan kartu Rumus Kunci dan pembahasan langkah penyelesaian.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--utama:#7c3aed;--utama-gelap:#4c1d95;--latar:#f5f3ff;--kartu:#ffffff;--teks:#1e293b;--redup:#64748b;--garis:#ddd6fe;--benar:#16a34a;--salah:#dc2626;--kuning:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--teks)}
+main{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+header{text-align:center;padding:18px 8px 6px}
+h1{font-size:26px;margin:0 0 4px;color:var(--utama-gelap)}
+.sub{color:var(--redup);margin:0;font-size:14px}
+.badge{display:inline-block;background:var(--utama);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:13px;margin-top:8px}
+.card{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(30,41,59,.06)}
+.fakta{background:#ede9fe;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.kelas-row{display:flex;gap:8px;margin:12px 0}
+.kelas-btn{flex:1;padding:12px;border:2px solid var(--utama);background:#fff;color:var(--utama-gelap);border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+.kelas-btn.aktif{background:var(--utama);color:#fff}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:12px;background:var(--utama);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin:8px 0}
+.btn:active{background:var(--utama-gelap)}
+.btn.sekunder{background:#fff;color:var(--utama-gelap);border:2px solid var(--utama)}
+.topik{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;margin:8px 0;cursor:pointer;font-size:15px}
+.topik b{display:block;font-size:15px}
+.topik .kecil{color:var(--redup);font-size:13px}
+.pil{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pil.gratis{background:#dcfce7;color:#166534}
+.pil.kunci{background:#fef3c7;color:#92400e}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--benar)}
+.bar>i.sedang{background:var(--kuning)} .bar>i.rendah{background:var(--salah)}
+input[type=text]{width:100%;padding:12px;border:2px solid var(--garis);border-radius:12px;font-size:15px;text-transform:uppercase}
+.pesan{font-size:14px;margin-top:8px;min-height:18px}
+.pesan.ok{color:var(--benar)} .pesan.gagal{color:var(--salah)}
+.soal-teks{font-size:17px;line-height:1.55;margin:10px 0}
+.opsi{display:block;width:100%;text-align:left;padding:13px;border:2px solid var(--garis);border-radius:12px;background:#fff;font-size:15px;margin:8px 0;cursor:pointer}
+.opsi.benar{border-color:var(--benar);background:#f0fdf4}
+.opsi.salah{border-color:var(--salah);background:#fef2f2}
+.bahas{background:#f8fafc;border-left:4px solid var(--utama);padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+.progres-teks{color:var(--redup);font-size:13px}
+.skor-besar{font-size:44px;font-weight:800;color:var(--utama-gelap);text-align:center;margin:8px 0}
+.review{font-size:14px;border-top:1px solid var(--garis);padding:10px 0}
+.note{color:var(--redup);font-size:13px;line-height:1.5}
+a.beli{display:block;text-align:center;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:14px;margin:10px 0;font-size:16px}
+.harga{text-align:center;font-size:15px}
+.harga b{font-size:20px;color:var(--utama-gelap)}
+.rumus{border:1px solid var(--garis);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+.rumus b{font-size:15px;color:var(--utama-gelap)}
+.rumus .isi{font-size:14px;line-height:1.5}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Math Asik SMA</h1>
+<p class="sub">Latihan Matematika per topik untuk kelas 10, 11, dan 12 — kartu Rumus Kunci plus pembahasan langkah penyelesaian</p>
+<span class="badge">Kelas 10–12 SMA</span>
+</header>
+<div id="app"></div>
+<p class="note">Latihan mandiri Matematika untuk siswa SMA. Aplikasi ini tidak menjanjikan hasil tertentu. Progres tersimpan di perangkat ini, tanpa akun.</p>
+</main>
+<script>
+const DATA = {"topik": [{"kelas": "Kelas 10", "nama": "Eksponen & Logaritma", "rumus": [{"judul": "Sifat eksponen", "isi": "a^m × a^n = a^(m+n); a^m : a^n = a^(m-n); (a^m)^n = a^(mn)."}, {"judul": "Pangkat negatif & pecahan", "isi": "a^(-n) = 1/a^n; a^(1/2) = √a; a^(m/n) = ⁿ√(a^m)."}, {"judul": "Logaritma", "isi": "ᵃlog b = c berarti a^c = b. ᵃlog(xy) = ᵃlog x + ᵃlog y."}]}, {"kelas": "Kelas 10", "nama": "Persamaan & Pertidaksamaan Linear", "rumus": [{"judul": "Nilai mutlak", "isi": "|x| = a berarti x = a atau x = -a (a ≥ 0)."}, {"judul": "Pertidaksamaan", "isi": "Mengali/membagi kedua ruas dengan bilangan negatif membalik tanda < menjadi >."}, {"judul": "Garis bilangan", "isi": "Tanda ≤ atau ≥ memakai bulatan penuh; < atau > memakai bulatan kosong."}]}, {"kelas": "Kelas 10", "nama": "Sistem Persamaan Linear", "rumus": [{"judul": "Eliminasi", "isi": "Samakan koefisien satu variabel, lalu tambah/kurang kedua persamaan."}, {"judul": "Substitusi", "isi": "Nyatakan satu variabel, masukkan ke persamaan lain."}, {"judul": "SPLTV", "isi": "Tiga persamaan tiga variabel: reduksi menjadi dua persamaan dua variabel, lalu selesaikan."}]}, {"kelas": "Kelas 10", "nama": "Fungsi Kuadrat", "rumus": [{"judul": "Sumbu simetri", "isi": "Untuk f(x) = ax² + bx + c, sumbu simetri x = -b/(2a)."}, {"judul": "Nilai optimum", "isi": "Substitusikan sumbu simetri ke f(x); a > 0 minimum, a < 0 maksimum."}, {"judul": "Diskriminan", "isi": "D = b² - 4ac menentukan banyak akar real persamaan kuadrat."}]}, {"kelas": "Kelas 10", "nama": "Trigonometri Dasar", "rumus": [{"judul": "Perbandingan sudut", "isi": "sin = depan/miring; cos = samping/miring; tan = depan/samping."}, {"judul": "Sudut istimewa", "isi": "sin 30° = 1/2; cos 60° = 1/2; tan 45° = 1; sin 90° = 1."}, {"judul": "Identitas dasar", "isi": "sin²A + cos²A = 1 dan tan A = sin A / cos A."}]}, {"kelas": "Kelas 10", "nama": "Barisan & Deret", "rumus": [{"judul": "Aritmetika", "isi": "Un = a + (n-1)b; Sn = n/2 × (2a + (n-1)b)."}, {"judul": "Geometri", "isi": "Un = a × r^(n-1); Sn = a(r^n - 1)/(r - 1) untuk r ≠ 1."}, {"judul": "Deret tak hingga", "isi": "Konvergen bila |r| < 1; jumlahnya S∞ = a/(1 - r)."}]}, {"kelas": "Kelas 11", "nama": "Matriks", "rumus": [{"judul": "Penjumlahan & perkalian skalar", "isi": "Jumlahkan elemen seletak; skalar mengalikan semua elemen."}, {"judul": "Perkalian matriks", "isi": "Baris × kolom: elemen hasil adalah jumlah hasil kali pasangan seletak."}, {"judul": "Determinan & invers 2×2", "isi": "det [[a,b],[c,d]] = ad - bc; invers = 1/det × [[d,-b],[-c,a]]."}]}, {"kelas": "Kelas 11", "nama": "Transformasi Geometri", "rumus": [{"judul": "Translasi", "isi": "Titik (x, y) digeser (a, b) menjadi (x + a, y + b)."}, {"judul": "Refleksi", "isi": "Terhadap sumbu x: (x, -y); sumbu y: (-x, y); garis y = x: (y, x)."}, {"judul": "Rotasi & dilatasi", "isi": "Rotasi 90° berlawanan jarum jam terhadap O: (-y, x). Dilatasi faktor k terhadap O: (kx, ky)."}]}, {"kelas": "Kelas 11", "nama": "Lingkaran", "rumus": [{"judul": "Persamaan lingkaran", "isi": "Pusat (a, b) jari-jari r: (x - a)² + (y - b)² = r²."}, {"judul": "Bentuk umum", "isi": "x² + y² + Ax + By + C = 0; pusat (-A/2, -B/2)."}, {"judul": "Jari-jari bentuk umum", "isi": "r = √((A/2)² + (B/2)² - C)."}]}, {"kelas": "Kelas 11", "nama": "Polinomial", "rumus": [{"judul": "Nilai polinomial", "isi": "Substitusikan x, atau gunakan skema Horner."}, {"judul": "Teorema sisa", "isi": "Sisa pembagian P(x) oleh (x - a) adalah P(a)."}, {"judul": "Teorema faktor", "isi": "(x - a) faktor P(x) bila P(a) = 0."}]}, {"kelas": "Kelas 11", "nama": "Program Linear", "rumus": [{"judul": "Model matematika", "isi": "Ubah kendala menjadi pertidaksamaan; fungsi tujuan dioptimumkan."}, {"judul": "Titik pojok", "isi": "Nilai optimum fungsi tujuan linear dicapai di titik pojok daerah penyelesaian."}, {"judul": "Uji titik", "isi": "Substitusikan tiap titik pojok ke fungsi tujuan, pilih yang terbesar/terkecil."}]}, {"kelas": "Kelas 11", "nama": "Peluang", "rumus": [{"judul": "Peluang kejadian", "isi": "P(A) = n(A) / n(S), dengan 0 ≤ P(A) ≤ 1."}, {"judul": "Komplemen", "isi": "P(bukan A) = 1 - P(A)."}, {"judul": "Dua dadu/koin", "isi": "Ruang sampel dua dadu 36; dua koin 4 kemungkinan."}]}, {"kelas": "Kelas 12", "nama": "Dimensi Tiga", "rumus": [{"judul": "Diagonal ruang kubus", "isi": "Kubus rusuk s: diagonal sisi s√2; diagonal ruang s√3."}, {"judul": "Jarak titik ke bidang", "isi": "Garis terpendek dari titik ke bidang adalah garis tegak lurus bidang."}, {"judul": "Volume bangun ruang", "isi": "Kubus s³; balok p×l×t; limas ⅓ × luas alas × tinggi."}]}, {"kelas": "Kelas 12", "nama": "Limit Fungsi", "rumus": [{"judul": "Substitusi langsung", "isi": "Bila tidak menghasilkan 0/0, limit cukup disubstitusikan."}, {"judul": "Faktorisasi", "isi": "Bentuk 0/0: faktorkan pembilang/penyebut, coret faktor yang sama."}, {"judul": "Limit trigonometri", "isi": "lim (x→0) sin x / x = 1; lim (x→0) tan x / x = 1."}]}, {"kelas": "Kelas 12", "nama": "Turunan Fungsi", "rumus": [{"judul": "Aturan pangkat", "isi": "Turunan x^n adalah n·x^(n-1); turunan konstanta 0."}, {"judul": "Gradien garis singgung", "isi": "Gradien di x = a adalah f'(a)."}, {"judul": "Fungsi naik/turun", "isi": "f'(x) > 0 fungsi naik; f'(x) < 0 fungsi turun; f'(x) = 0 titik stasioner."}]}, {"kelas": "Kelas 12", "nama": "Integral", "rumus": [{"judul": "Integral pangkat", "isi": "∫x^n dx = x^(n+1)/(n+1) + C untuk n ≠ -1."}, {"judul": "Integral tentu", "isi": "∫[a,b] f(x) dx = F(b) - F(a), dengan F antiturunan f."}, {"judul": "Luas di bawah kurva", "isi": "Untuk f(x) ≥ 0, luas antara kurva dan sumbu x adalah integral tentu."}]}, {"kelas": "Kelas 12", "nama": "Statistika", "rumus": [{"judul": "Rata-rata", "isi": "Mean = jumlah semua data dibagi banyak data."}, {"judul": "Median & modus", "isi": "Median nilai tengah data terurut; modus nilai yang paling sering muncul."}, {"judul": "Kuartil & simpangan", "isi": "Q2 = median; jangkauan = data terbesar - terkecil."}]}, {"kelas": "Kelas 12", "nama": "Kaidah Pencacahan", "rumus": [{"judul": "Aturan perkalian", "isi": "Banyak cara gabungan = hasil kali banyak pilihan tiap tahap."}, {"judul": "Permutasi", "isi": "P(n, r) = n!/(n-r)! — urutan diperhatikan."}, {"judul": "Kombinasi", "isi": "C(n, r) = n!/(r!(n-r)!) — urutan tidak diperhatikan."}]}], "soal": [{"id": 1, "kelas": "Kelas 10", "topik": "Eksponen & Logaritma", "soal": "Hasil dari 2³ × 2⁴ adalah …", "pilihan": ["2⁷ = 128", "2¹² = 4.096", "4⁷ = 16.384", "2⁷ = 64"], "jawaban": 0, "pembahasan": "Basis sama, pangkat dijumlah: 2^(3+4) = 2⁷ = 128."}, {"id": 2, "kelas": "Kelas 10", "topik": "Eksponen & Logaritma", "soal": "Hasil dari 3⁵ : 3² adalah …", "pilihan": ["2187", "27", "9", "30"], "jawaban": 1, "pembahasan": "Basis sama, pangkat dikurang: 3^(5-2) = 3³ = 27."}, {"id": 3, "kelas": "Kelas 10", "topik": "Eksponen & Logaritma", "soal": "Nilai dari 8^(2/3) adalah …", "pilihan": ["8", "2", "4", "16"], "jawaban": 2, "pembahasan": "8^(2/3) = (∛8)² = 2² = 4."}, {"id": 4, "kelas": "Kelas 10", "topik": "Eksponen & Logaritma", "soal": "Nilai dari ²log 32 adalah …", "pilihan": ["4", "6", "16", "5"], "jawaban": 3, "pembahasan": "2⁵ = 32, jadi ²log 32 = 5."}, {"id": 5, "kelas": "Kelas 10", "topik": "Eksponen & Logaritma", "soal": "Jika ²log 3 = a, nilai ²log 12 adalah …", "pilihan": ["a + 2", "2a", "a + 4", "4a"], "jawaban": 0, "pembahasan": "²log 12 = ²log(4×3) = ²log 4 + ²log 3 = 2 + a."}, {"id": 6, "kelas": "Kelas 10", "topik": "Persamaan & Pertidaksamaan Linear", "soal": "Penyelesaian dari 3x - 7 = 2x + 5 adalah …", "pilihan": ["x = -12", "x = 12", "x = 2", "x = -2"], "jawaban": 1, "pembahasan": "3x - 2x = 5 + 7, jadi x = 12."}, {"id": 7, "kelas": "Kelas 10", "topik": "Persamaan & Pertidaksamaan Linear", "soal": "Penyelesaian dari |x - 3| = 5 adalah …", "pilihan": ["x = 8 atau x = 2", "x = -8 atau x = 2", "x = 8 atau x = -2", "x = 5 atau x = 3"], "jawaban": 2, "pembahasan": "x - 3 = 5 → x = 8; x - 3 = -5 → x = -2."}, {"id": 8, "kelas": "Kelas 10", "topik": "Persamaan & Pertidaksamaan Linear", "soal": "Penyelesaian dari 2x + 3 < 11 adalah …", "pilihan": ["x > 4", "x < 7", "x < 14", "x < 4"], "jawaban": 3, "pembahasan": "2x < 11 - 3 = 8, jadi x < 4."}, {"id": 9, "kelas": "Kelas 10", "topik": "Persamaan & Pertidaksamaan Linear", "soal": "Penyelesaian dari -3x ≥ 12 adalah …", "pilihan": ["x ≤ -4", "x ≥ -4", "x ≤ 4", "x ≥ 4"], "jawaban": 0, "pembahasan": "Bagi -3, tanda berbalik: x ≤ 12 : (-3) = -4."}, {"id": 10, "kelas": "Kelas 10", "topik": "Persamaan & Pertidaksamaan Linear", "soal": "Nilai x yang memenuhi |2x| = 10 dan x positif adalah …", "pilihan": ["10", "5", "20", "2"], "jawaban": 1, "pembahasan": "|2x| = 10 → 2x = 10 atau 2x = -10; yang positif x = 5."}, {"id": 11, "kelas": "Kelas 10", "topik": "Sistem Persamaan Linear", "soal": "Jika x + y = 9 dan x - y = 3, nilai x adalah …", "pilihan": ["3", "12", "6", "9"], "jawaban": 2, "pembahasan": "Jumlahkan: 2x = 12, jadi x = 6."}, {"id": 12, "kelas": "Kelas 10", "topik": "Sistem Persamaan Linear", "soal": "Jika 2x + y = 13 dan x + y = 8, nilai y adalah …", "pilihan": ["5", "8", "13", "3"], "jawaban": 3, "pembahasan": "Kurangkan: x = 5. Lalu y = 8 - 5 = 3."}, {"id": 13, "kelas": "Kelas 10", "topik": "Sistem Persamaan Linear", "soal": "Harga 2 buku dan 1 pensil Rp17.000; 1 buku dan 2 pensil Rp13.000. Harga 1 buku adalah …", "pilihan": ["Rp7.000", "Rp3.000", "Rp5.000", "Rp10.000"], "jawaban": 0, "pembahasan": "2b + p = 17.000 dan b + 2p = 13.000. Eliminasi p: 3b = 21.000, jadi b = Rp7.000."}, {"id": 14, "kelas": "Kelas 10", "topik": "Sistem Persamaan Linear", "soal": "Jika x + y + z = 12, x + y = 7, dan y + z = 8, nilai y adalah …", "pilihan": ["5", "3", "4", "7"], "jawaban": 1, "pembahasan": "z = 12 - 7 = 5; x = 12 - 8 = 4; maka y = 12 - 4 - 5 = 3."}, {"id": 15, "kelas": "Kelas 10", "topik": "Sistem Persamaan Linear", "soal": "Jika 3x - y = 10 dan x + y = 6, nilai x + 2y adalah …", "pilihan": ["6", "10", "8", "12"], "jawaban": 2, "pembahasan": "Jumlahkan: 4x = 16 → x = 4, lalu y = 2. Jadi x + 2y = 4 + 4 = 8."}, {"id": 16, "kelas": "Kelas 10", "topik": "Fungsi Kuadrat", "soal": "Sumbu simetri grafik f(x) = x² - 6x + 5 adalah …", "pilihan": ["x = -3", "x = 6", "x = -6", "x = 3"], "jawaban": 3, "pembahasan": "x = -b/(2a) = 6/2 = 3."}, {"id": 17, "kelas": "Kelas 10", "topik": "Fungsi Kuadrat", "soal": "Nilai minimum f(x) = x² - 6x + 5 adalah …", "pilihan": ["-4", "5", "4", "-5"], "jawaban": 0, "pembahasan": "Minimum di x = 3: f(3) = 9 - 18 + 5 = -4."}, {"id": 18, "kelas": "Kelas 10", "topik": "Fungsi Kuadrat", "soal": "Akar-akar persamaan x² - 7x + 10 = 0 adalah …", "pilihan": ["x = -2 atau x = -5", "x = 2 atau x = 5", "x = 1 atau x = 10", "x = -1 atau x = -10"], "jawaban": 1, "pembahasan": "Faktorkan: (x - 2)(x - 5) = 0, jadi x = 2 atau x = 5."}, {"id": 19, "kelas": "Kelas 10", "topik": "Fungsi Kuadrat", "soal": "Diskriminan persamaan 2x² + 3x - 2 = 0 adalah …", "pilihan": ["9", "-7", "25", "17"], "jawaban": 2, "pembahasan": "D = b² - 4ac = 9 - 4(2)(-2) = 9 + 16 = 25."}, {"id": 20, "kelas": "Kelas 10", "topik": "Fungsi Kuadrat", "soal": "Jika f(x) = -x² + 4x, nilai maksimum f adalah …", "pilihan": ["2", "0", "8", "4"], "jawaban": 3, "pembahasan": "Maksimum di x = -4/(-2) = 2: f(2) = -4 + 8 = 4."}, {"id": 21, "kelas": "Kelas 10", "topik": "Trigonometri Dasar", "soal": "Nilai sin 30° + cos 60° adalah …", "pilihan": ["1", "1/2", "√3", "2"], "jawaban": 0, "pembahasan": "sin 30° = 1/2 dan cos 60° = 1/2, jumlahnya 1."}, {"id": 22, "kelas": "Kelas 10", "topik": "Trigonometri Dasar", "soal": "Segitiga siku-siku dengan sisi depan sudut A = 3 dan sisi miring = 5. Nilai sin A adalah …", "pilihan": ["4/5", "3/5", "3/4", "5/3"], "jawaban": 1, "pembahasan": "sin A = depan/miring = 3/5."}, {"id": 23, "kelas": "Kelas 10", "topik": "Trigonometri Dasar", "soal": "Jika sin A = 3/5 dan A sudut lancip, nilai cos A adalah …", "pilihan": ["3/4", "5/4", "4/5", "2/5"], "jawaban": 2, "pembahasan": "Sisi samping = √(25 - 9) = 4, jadi cos A = 4/5."}, {"id": 24, "kelas": "Kelas 10", "topik": "Trigonometri Dasar", "soal": "Nilai tan 45° × cos 0° adalah …", "pilihan": ["0", "√2", "1/2", "1"], "jawaban": 3, "pembahasan": "tan 45° = 1 dan cos 0° = 1, hasil kalinya 1."}, {"id": 25, "kelas": "Kelas 10", "topik": "Trigonometri Dasar", "soal": "Tinggi tiang yang bayangannya 10 m dengan sudut elevasi matahari 45° adalah …", "pilihan": ["10 m", "5 m", "10√3 m", "20 m"], "jawaban": 0, "pembahasan": "tan 45° = tinggi/10 → tinggi = 10 × 1 = 10 m."}, {"id": 26, "kelas": "Kelas 10", "topik": "Barisan & Deret", "soal": "Barisan 4, 7, 10, 13, … Suku ke-12 adalah …", "pilihan": ["40", "37", "36", "34"], "jawaban": 1, "pembahasan": "U12 = 4 + 11 × 3 = 4 + 33 = 37."}, {"id": 27, "kelas": "Kelas 10", "topik": "Barisan & Deret", "soal": "Jumlah 10 suku pertama barisan 2, 5, 8, … adalah …", "pilihan": ["310", "150", "155", "145"], "jawaban": 2, "pembahasan": "S10 = 10/2 × (2×2 + 9×3) = 5 × 31 = 155."}, {"id": 28, "kelas": "Kelas 10", "topik": "Barisan & Deret", "soal": "Barisan geometri 3, 6, 12, … Suku ke-8 adalah …", "pilihan": ["768", "192", "48", "384"], "jawaban": 3, "pembahasan": "U8 = 3 × 2⁷ = 3 × 128 = 384."}, {"id": 29, "kelas": "Kelas 10", "topik": "Barisan & Deret", "soal": "Jumlah deret geometri tak hingga 8 + 4 + 2 + 1 + … adalah …", "pilihan": ["16", "15", "24", "12"], "jawaban": 0, "pembahasan": "a = 8, r = 1/2; S∞ = 8/(1 - 1/2) = 16."}, {"id": 30, "kelas": "Kelas 10", "topik": "Barisan & Deret", "soal": "Suku pertama barisan aritmetika 5 dan bedanya 4. Suku ke-6 adalah …", "pilihan": ["29", "25", "34", "21"], "jawaban": 1, "pembahasan": "U6 = 5 + 5 × 4 = 25."}, {"id": 31, "kelas": "Kelas 11", "topik": "Matriks", "soal": "Jika A = [[1,2],[3,4]] dan B = [[5,6],[7,8]], elemen baris 1 kolom 2 dari A + B adalah …", "pilihan": ["6", "10", "8", "12"], "jawaban": 2, "pembahasan": "Elemen seletak dijumlah: 2 + 6 = 8."}, {"id": 32, "kelas": "Kelas 11", "topik": "Matriks", "soal": "Determinan matriks [[3,1],[2,4]] adalah …", "pilihan": ["14", "4", "12", "10"], "jawaban": 3, "pembahasan": "det = ad - bc = 3×4 - 1×2 = 10."}, {"id": 33, "kelas": "Kelas 11", "topik": "Matriks", "soal": "Jika A = [[2,0],[1,3]], elemen baris 2 kolom 1 dari 3A adalah …", "pilihan": ["3", "1", "6", "9"], "jawaban": 0, "pembahasan": "Skalar 3 mengalikan semua elemen: 3 × 1 = 3."}, {"id": 34, "kelas": "Kelas 11", "topik": "Matriks", "soal": "Hasil kali matriks [[1,2]] (1×2) dengan [[3],[4]] (2×1) adalah …", "pilihan": ["7", "11", "12", "10"], "jawaban": 1, "pembahasan": "1×3 + 2×4 = 3 + 8 = 11."}, {"id": 35, "kelas": "Kelas 11", "topik": "Matriks", "soal": "Matriks [[a,2],[3,6]] tidak mempunyai invers bila a = …", "pilihan": ["2", "3", "1", "6"], "jawaban": 2, "pembahasan": "Tidak punya invers bila determinan 0: 6a - 6 = 0 → a = 1."}, {"id": 36, "kelas": "Kelas 11", "topik": "Transformasi Geometri", "soal": "Titik A(2, 3) ditranslasikan oleh (4, -1). Bayangannya adalah …", "pilihan": ["(-2, 4)", "(6, 4)", "(2, 2)", "(6, 2)"], "jawaban": 3, "pembahasan": "(2 + 4, 3 + (-1)) = (6, 2)."}, {"id": 37, "kelas": "Kelas 11", "topik": "Transformasi Geometri", "soal": "Bayangan titik (5, -2) oleh refleksi terhadap sumbu x adalah …", "pilihan": ["(5, 2)", "(-5, -2)", "(-5, 2)", "(-2, 5)"], "jawaban": 0, "pembahasan": "Refleksi sumbu x mengubah tanda y: (5, 2)."}, {"id": 38, "kelas": "Kelas 11", "topik": "Transformasi Geometri", "soal": "Bayangan titik (3, 7) oleh refleksi terhadap garis y = x adalah …", "pilihan": ["(-3, 7)", "(7, 3)", "(3, -7)", "(-7, -3)"], "jawaban": 1, "pembahasan": "Refleksi y = x menukar koordinat: (7, 3)."}, {"id": 39, "kelas": "Kelas 11", "topik": "Transformasi Geometri", "soal": "Bayangan titik (4, 1) oleh rotasi 90° berlawanan arah jarum jam terhadap titik asal adalah …", "pilihan": ["(1, -4)", "(4, -1)", "(-1, 4)", "(-4, -1)"], "jawaban": 2, "pembahasan": "Rotasi 90° berlawanan jarum jam: (x, y) → (-y, x) = (-1, 4)."}, {"id": 40, "kelas": "Kelas 11", "topik": "Transformasi Geometri", "soal": "Bayangan titik (2, -3) oleh dilatasi faktor 3 terhadap titik asal adalah …", "pilihan": ["(5, 0)", "(6, 9)", "(-6, -9)", "(6, -9)"], "jawaban": 3, "pembahasan": "Kalikan kedua koordinat dengan 3: (6, -9)."}, {"id": 41, "kelas": "Kelas 11", "topik": "Lingkaran", "soal": "Pusat lingkaran (x - 3)² + (y + 2)² = 25 adalah …", "pilihan": ["(3, -2)", "(-3, 2)", "(3, 2)", "(-3, -2)"], "jawaban": 0, "pembahasan": "Bandingkan dengan (x - a)² + (y - b)²: a = 3, b = -2."}, {"id": 42, "kelas": "Kelas 11", "topik": "Lingkaran", "soal": "Jari-jari lingkaran (x - 1)² + (y - 4)² = 49 adalah …", "pilihan": ["49", "7", "24", "14"], "jawaban": 1, "pembahasan": "r² = 49, jadi r = 7."}, {"id": 43, "kelas": "Kelas 11", "topik": "Lingkaran", "soal": "Persamaan lingkaran berpusat di (0, 0) dan berjari-jari 5 adalah …", "pilihan": ["x² + y² = 5", "x² + y² = 10", "x² + y² = 25", "(x - 5)² + y² = 25"], "jawaban": 2, "pembahasan": "x² + y² = r² = 25."}, {"id": 44, "kelas": "Kelas 11", "topik": "Lingkaran", "soal": "Pusat lingkaran x² + y² - 6x + 4y - 12 = 0 adalah …", "pilihan": ["(-3, 2)", "(6, -4)", "(-6, 4)", "(3, -2)"], "jawaban": 3, "pembahasan": "Pusat (-A/2, -B/2) = (6/2, -4/2) = (3, -2)."}, {"id": 45, "kelas": "Kelas 11", "topik": "Lingkaran", "soal": "Jarak titik (3, 4) ke titik asal (0, 0) adalah …", "pilihan": ["5", "7", "12", "25"], "jawaban": 0, "pembahasan": "√(3² + 4²) = √25 = 5."}, {"id": 46, "kelas": "Kelas 11", "topik": "Polinomial", "soal": "Jika P(x) = x³ - 2x + 1, nilai P(2) adalah …", "pilihan": ["13", "5", "3", "7"], "jawaban": 1, "pembahasan": "P(2) = 8 - 4 + 1 = 5."}, {"id": 47, "kelas": "Kelas 11", "topik": "Polinomial", "soal": "Sisa pembagian P(x) = x² + 3x + 5 oleh (x - 1) adalah …", "pilihan": ["3", "5", "9", "4"], "jawaban": 2, "pembahasan": "Teorema sisa: sisa = P(1) = 1 + 3 + 5 = 9."}, {"id": 48, "kelas": "Kelas 11", "topik": "Polinomial", "soal": "Salah satu faktor dari x² - 7x + 12 adalah …", "pilihan": ["(x + 3)", "(x - 6)", "(x + 4)", "(x - 3)"], "jawaban": 3, "pembahasan": "x² - 7x + 12 = (x - 3)(x - 4), jadi (x - 3) adalah faktor."}, {"id": 49, "kelas": "Kelas 11", "topik": "Polinomial", "soal": "Derajat polinomial 4x⁵ - 2x³ + x - 9 adalah …", "pilihan": ["5", "4", "3", "9"], "jawaban": 0, "pembahasan": "Derajat adalah pangkat tertinggi: 5."}, {"id": 50, "kelas": "Kelas 11", "topik": "Polinomial", "soal": "Jika P(x) = 2x² + ax - 3 dan P(1) = 4, nilai a adalah …", "pilihan": ["1", "5", "7", "-1"], "jawaban": 1, "pembahasan": "P(1) = 2 + a - 3 = a - 1 = 4, jadi a = 5."}, {"id": 51, "kelas": "Kelas 11", "topik": "Program Linear", "soal": "Daerah penyelesaian x ≥ 0, y ≥ 0, x + y ≤ 6. Nilai maksimum f = x + y adalah …", "pilihan": ["0", "12", "6", "3"], "jawaban": 2, "pembahasan": "f = x + y ≤ 6, jadi maksimumnya 6."}, {"id": 52, "kelas": "Kelas 11", "topik": "Program Linear", "soal": "Titik pojok daerah penyelesaian adalah (0,0), (4,0), (0,3). Nilai maksimum f = 2x + 3y adalah …", "pilihan": ["8", "12", "0", "9"], "jawaban": 3, "pembahasan": "Uji: (0,0)→0; (4,0)→8; (0,3)→9. Maksimum 9."}, {"id": 53, "kelas": "Kelas 11", "topik": "Program Linear", "soal": "Kendala 2x + y ≤ 10 dengan x, y ≥ 0. Titik potong garis 2x + y = 10 dengan sumbu x adalah …", "pilihan": ["(5, 0)", "(10, 0)", "(0, 5)", "(0, 10)"], "jawaban": 0, "pembahasan": "Di sumbu x, y = 0: 2x = 10 → x = 5, titiknya (5, 0)."}, {"id": 54, "kelas": "Kelas 11", "topik": "Program Linear", "soal": "Sebuah toko membuat x roti dan y kue dengan x + y ≤ 50. Jika x = 30, nilai y maksimum adalah …", "pilihan": ["50", "20", "30", "80"], "jawaban": 1, "pembahasan": "y ≤ 50 - 30 = 20."}, {"id": 55, "kelas": "Kelas 11", "topik": "Program Linear", "soal": "Nilai minimum f = 3x + 2y pada titik pojok (2,1), (4,0), (0,5) adalah …", "pilihan": ["10", "12", "8", "5"], "jawaban": 2, "pembahasan": "Uji: (2,1)→8; (4,0)→12; (0,5)→10. Minimum 8."}, {"id": 56, "kelas": "Kelas 11", "topik": "Peluang", "soal": "Sebuah dadu dilempar sekali. Peluang muncul mata genap adalah …", "pilihan": ["1/3", "2/3", "1/6", "1/2"], "jawaban": 3, "pembahasan": "Mata genap {2,4,6}: 3 dari 6 = 1/2."}, {"id": 57, "kelas": "Kelas 11", "topik": "Peluang", "soal": "Dalam kantong ada 3 bola merah dan 5 bola biru. Peluang terambil bola merah adalah …", "pilihan": ["3/8", "5/8", "3/5", "1/3"], "jawaban": 0, "pembahasan": "3 bola merah dari total 8 bola: 3/8."}, {"id": 58, "kelas": "Kelas 11", "topik": "Peluang", "soal": "Peluang hujan hari ini 0,3. Peluang tidak hujan adalah …", "pilihan": ["0,3", "0,7", "1,3", "0,03"], "jawaban": 1, "pembahasan": "Komplemen: 1 - 0,3 = 0,7."}, {"id": 59, "kelas": "Kelas 11", "topik": "Peluang", "soal": "Dua koin dilempar bersama. Peluang keduanya angka adalah …", "pilihan": ["1/2", "3/4", "1/4", "1/3"], "jawaban": 2, "pembahasan": "Ruang sampel 4; keduanya angka hanya 1: 1/4."}, {"id": 60, "kelas": "Kelas 11", "topik": "Peluang", "soal": "Dua dadu dilempar bersama. Peluang jumlah mata 7 adalah …", "pilihan": ["7/36", "1/12", "5/36", "1/6"], "jawaban": 3, "pembahasan": "Pasangan berjumlah 7 ada 6 dari 36: 6/36 = 1/6."}, {"id": 61, "kelas": "Kelas 12", "topik": "Dimensi Tiga", "soal": "Diagonal ruang kubus berusuk 5 cm adalah …", "pilihan": ["5√3 cm", "5√2 cm", "15 cm", "25 cm"], "jawaban": 0, "pembahasan": "Diagonal ruang = s√3 = 5√3 cm."}, {"id": 62, "kelas": "Kelas 12", "topik": "Dimensi Tiga", "soal": "Volume balok berukuran 8 cm × 5 cm × 4 cm adalah …", "pilihan": ["80 cm³", "160 cm³", "120 cm³", "200 cm³"], "jawaban": 1, "pembahasan": "V = p × l × t = 8 × 5 × 4 = 160 cm³."}, {"id": 63, "kelas": "Kelas 12", "topik": "Dimensi Tiga", "soal": "Diagonal sisi kubus berusuk 6 cm adalah …", "pilihan": ["6√3 cm", "12 cm", "6√2 cm", "36 cm"], "jawaban": 2, "pembahasan": "Diagonal sisi = s√2 = 6√2 cm."}, {"id": 64, "kelas": "Kelas 12", "topik": "Dimensi Tiga", "soal": "Luas permukaan kubus berusuk 4 cm adalah …", "pilihan": ["64 cm²", "48 cm²", "16 cm²", "96 cm²"], "jawaban": 3, "pembahasan": "6 × s² = 6 × 16 = 96 cm²."}, {"id": 65, "kelas": "Kelas 12", "topik": "Dimensi Tiga", "soal": "Volume limas dengan luas alas 30 cm² dan tinggi 10 cm adalah …", "pilihan": ["100 cm³", "300 cm³", "150 cm³", "90 cm³"], "jawaban": 0, "pembahasan": "V = ⅓ × 30 × 10 = 100 cm³."}, {"id": 66, "kelas": "Kelas 12", "topik": "Limit Fungsi", "soal": "Nilai lim (x→2) (x² + 3x) adalah …", "pilihan": ["6", "10", "8", "14"], "jawaban": 1, "pembahasan": "Substitusi x = 2: 4 + 6 = 10."}, {"id": 67, "kelas": "Kelas 12", "topik": "Limit Fungsi", "soal": "Nilai lim (x→3) (x² - 9)/(x - 3) adalah …", "pilihan": ["3", "0", "6", "9"], "jawaban": 2, "pembahasan": "(x²-9)/(x-3) = x + 3, limitnya 3 + 3 = 6."}, {"id": 68, "kelas": "Kelas 12", "topik": "Limit Fungsi", "soal": "Nilai lim (x→0) sin 5x / x adalah …", "pilihan": ["1", "0", "25", "5"], "jawaban": 3, "pembahasan": "sin 5x / x = 5 × sin 5x/(5x) → 5 × 1 = 5."}, {"id": 69, "kelas": "Kelas 12", "topik": "Limit Fungsi", "soal": "Nilai lim (x→1) (x² - 1)/(x - 1) adalah …", "pilihan": ["2", "1", "0", "4"], "jawaban": 0, "pembahasan": "(x²-1)/(x-1) = x + 1, limitnya 1 + 1 = 2."}, {"id": 70, "kelas": "Kelas 12", "topik": "Limit Fungsi", "soal": "Nilai lim (x→∞) (3x + 1)/(x + 2) adalah …", "pilihan": ["1", "3", "1/2", "6"], "jawaban": 1, "pembahasan": "Bagi pembilang dan penyebut dengan x: (3 + 1/x)/(1 + 2/x) → 3/1 = 3."}, {"id": 71, "kelas": "Kelas 12", "topik": "Turunan Fungsi", "soal": "Turunan pertama f(x) = x³ - 4x adalah …", "pilihan": ["3x² - 4x", "x² - 4", "3x² - 4", "3x - 4"], "jawaban": 2, "pembahasan": "Turunan x³ adalah 3x²; turunan -4x adalah -4."}, {"id": 72, "kelas": "Kelas 12", "topik": "Turunan Fungsi", "soal": "Jika f(x) = 2x² + 3x, nilai f'(1) adalah …", "pilihan": ["5", "4", "10", "7"], "jawaban": 3, "pembahasan": "f'(x) = 4x + 3; f'(1) = 4 + 3 = 7."}, {"id": 73, "kelas": "Kelas 12", "topik": "Turunan Fungsi", "soal": "Turunan pertama f(x) = (x + 2)² adalah …", "pilihan": ["2x + 4", "2(x + 2)²", "x + 2", "2x + 2"], "jawaban": 0, "pembahasan": "f(x) = x² + 4x + 4, turunannya 2x + 4."}, {"id": 74, "kelas": "Kelas 12", "topik": "Turunan Fungsi", "soal": "Fungsi f(x) = x² - 6x stasioner di x = …", "pilihan": ["6", "3", "-3", "0"], "jawaban": 1, "pembahasan": "f'(x) = 2x - 6 = 0 → x = 3."}, {"id": 75, "kelas": "Kelas 12", "topik": "Turunan Fungsi", "soal": "Gradien garis singgung kurva y = x² di titik (2, 4) adalah …", "pilihan": ["2", "8", "4", "16"], "jawaban": 2, "pembahasan": "y' = 2x; di x = 2 gradiennya 4."}, {"id": 76, "kelas": "Kelas 12", "topik": "Integral", "soal": "Hasil ∫(3x²) dx adalah …", "pilihan": ["3x³ + C", "6x + C", "x³/3 + C", "x³ + C"], "jawaban": 3, "pembahasan": "∫3x² dx = 3 × x³/3 + C = x³ + C."}, {"id": 77, "kelas": "Kelas 12", "topik": "Integral", "soal": "Hasil ∫(2x + 3) dx adalah …", "pilihan": ["x² + 3x + C", "2x² + 3x + C", "x² + 3 + C", "2 + C"], "jawaban": 0, "pembahasan": "Antiturunan 2x adalah x²; antiturunan 3 adalah 3x."}, {"id": 78, "kelas": "Kelas 12", "topik": "Integral", "soal": "Nilai ∫[0,2] x dx adalah …", "pilihan": ["4", "2", "1", "8"], "jawaban": 1, "pembahasan": "[x²/2] dari 0 ke 2 = 4/2 - 0 = 2."}, {"id": 79, "kelas": "Kelas 12", "topik": "Integral", "soal": "Nilai ∫[1,3] 2x dx adalah …", "pilihan": ["6", "9", "8", "4"], "jawaban": 2, "pembahasan": "[x²] dari 1 ke 3 = 9 - 1 = 8."}, {"id": 80, "kelas": "Kelas 12", "topik": "Integral", "soal": "Luas daerah di bawah kurva y = x dari x = 0 sampai x = 4 adalah …", "pilihan": ["16 satuan luas", "4 satuan luas", "2 satuan luas", "8 satuan luas"], "jawaban": 3, "pembahasan": "∫[0,4] x dx = [x²/2] = 16/2 = 8 satuan luas."}, {"id": 81, "kelas": "Kelas 12", "topik": "Statistika", "soal": "Rata-rata data 4, 6, 8, 10 adalah …", "pilihan": ["7", "6", "8", "28"], "jawaban": 0, "pembahasan": "(4 + 6 + 8 + 10) : 4 = 28 : 4 = 7."}, {"id": 82, "kelas": "Kelas 12", "topik": "Statistika", "soal": "Median data 3, 5, 7, 9, 11 adalah …", "pilihan": ["5", "7", "9", "35"], "jawaban": 1, "pembahasan": "Data terurut 5 nilai; nilai tengahnya 7."}, {"id": 83, "kelas": "Kelas 12", "topik": "Statistika", "soal": "Modus data 2, 3, 3, 5, 3, 7 adalah …", "pilihan": ["2", "5", "3", "7"], "jawaban": 2, "pembahasan": "Nilai 3 muncul paling sering, yaitu 3 kali."}, {"id": 84, "kelas": "Kelas 12", "topik": "Statistika", "soal": "Jangkauan data 12, 5, 20, 8, 15 adalah …", "pilihan": ["20", "8", "25", "15"], "jawaban": 3, "pembahasan": "Terbesar 20, terkecil 5; jangkauan = 20 - 5 = 15."}, {"id": 85, "kelas": "Kelas 12", "topik": "Statistika", "soal": "Rata-rata 5 data adalah 8. Jumlah kelima data itu adalah …", "pilihan": ["40", "13", "3", "80"], "jawaban": 0, "pembahasan": "Jumlah = rata-rata × banyak data = 8 × 5 = 40."}, {"id": 86, "kelas": "Kelas 12", "topik": "Kaidah Pencacahan", "soal": "Ada 3 baju dan 4 celana. Banyak pasangan pakaian yang dapat dipilih adalah …", "pilihan": ["7", "12", "24", "1"], "jawaban": 1, "pembahasan": "Aturan perkalian: 3 × 4 = 12 pasangan."}, {"id": 87, "kelas": "Kelas 12", "topik": "Kaidah Pencacahan", "soal": "Nilai 5! adalah …", "pilihan": ["25", "60", "120", "720"], "jawaban": 2, "pembahasan": "5! = 5 × 4 × 3 × 2 × 1 = 120."}, {"id": 88, "kelas": "Kelas 12", "topik": "Kaidah Pencacahan", "soal": "Banyak susunan ketua dan wakil dari 6 siswa adalah …", "pilihan": ["15", "36", "12", "30"], "jawaban": 3, "pembahasan": "Permutasi P(6,2) = 6 × 5 = 30 (urutan jabatan diperhatikan)."}, {"id": 89, "kelas": "Kelas 12", "topik": "Kaidah Pencacahan", "soal": "Banyak cara memilih 2 siswa dari 5 siswa untuk lomba adalah …", "pilihan": ["10", "20", "25", "7"], "jawaban": 0, "pembahasan": "Kombinasi C(5,2) = 5!/(2!3!) = 10 (urutan tidak diperhatikan)."}, {"id": 90, "kelas": "Kelas 12", "topik": "Kaidah Pencacahan", "soal": "Banyak bilangan 3 angka berbeda dari angka 1, 2, 3, 4 adalah …", "pilihan": ["64", "24", "12", "4"], "jawaban": 1, "pembahasan": "4 pilihan ratusan × 3 puluhan × 2 satuan = 24."}], "gratis_topik": {"Kelas 10": "Eksponen & Logaritma", "Kelas 11": "Matriks", "Kelas 12": "Dimensi Tiga"}};
+const KODE_HASH = ["0b4ebf396c31892588484f39698ecc62e84718e1bd99319c9825e63369327804", "30fd8e372a36b9654a62d0f543ead703d346127470800199ecec595312f7f108", "ec1bec2e5d0c4903928ae8be943dab85df571069d7b0c8a85adaa4512e56ab13", "3aace10082d472317e6c63721f4824c3cc9002fdafccc2b2f446d09d2aa065c6", "26dfd9abe091efe91d55ca0bf47725dbcc65e3e49abbd2796443c59ff1f0a5e5", "e99fba868b7c0ae7191c581befacdb091e55fe0c7aee1ca58497193acfa580fe", "f084427d99cceaf49fdf6b56757dde68eb14298a0620ac27b6ea53f018c7609d", "28ff0c057fd55017704e25bed2feb5f449a81cc66c69c0e8057d9c04d55724b9", "e8198d7377acfc35ab8c7511ff193a7ab6eaafe2339c5a53ac15e313728626ea", "0c8964c33f4e4256b22a26cd6b0abe2d9278479584e8703cee28b8fcf1a198d8", "771e9fa03c094ac7fe9a43d2ffa9e2db8d885d7ec80acad36d112fd22627aa9d", "59257881fd22aa7e74e5cd5c208e4977ab8ee3fec3ecf0cfd45c67476ba4f759", "f2e75c665bf39281423437bf97c87b42c065ffe027e5a9066e1566555f8414a1", "909f609c504107a1ca573585aa6e5536e1623c8e23376c79e70d8b4394c605c4", "ccbe52f7454fff9a21b0df9d8150429117dd1100ba5bcf8f7839fac49271c650", "9be9c687059f98a0b18c43e4f27647ed03b27715829e1ea7188fb21347a664e4", "25c6b328e8e4a642feddf887acb6b8c7ccda933dd46aa73482eb37d0535fde2d", "70fe633579a79281377f0bc5b73c2a307aae9d26ea682b3715c2d080adaf93ef", "3c4318ca25cae67c3ee5e00a0d9034837790bf1efa8d497188a539a28d954fe2", "2cf823e287ad49efeec6fd1da18067f6d03e63e30639dfea4088804699389b6d"];
+const HARGA = "Rp29.000";
+const LINK_BELI = "https://linktr.ee/awwanmahda";
+const KELAS = ["Kelas 10", "Kelas 11", "Kelas 12"];
+const FAKTA = {
+  "Kelas 10": "Baca kartu Rumus Kunci dulu, lalu kerjakan soal dengan menulis langkahnya di kertas coretan.",
+  "Kelas 11": "Pada soal matriks dan transformasi, tulis elemen dan koordinatnya satu per satu agar tidak tertukar.",
+  "Kelas 12": "Periksa tanda dan satuan di akhir hitungan; banyak kesalahan berasal dari tanda negatif yang terlewat."
+};
+async function sha256hex(str){
+  if (window.crypto && crypto.subtle){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+  }
+  return sha256js(str);
+}
+function sha256js(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bytes=[]; const utf8=unescape(encodeURIComponent(ascii));
+  for(let i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  const bitLen=bytes.length*8; bytes.push(0x80);
+  while((bytes.length%64)!==56) bytes.push(0);
+  for(let i=7;i>=0;i--) bytes.push(Math.floor(bitLen/Math.pow(2,i*8))%256);
+  for(let b=0;b<bytes.length;b+=64){
+    const w=new Array(64);
+    for(let t=0;t<16;t++) w[t]=(bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3];
+    for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);const s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0;}
+    let [a,bb,c,d,e,f,g,h]=H;
+    for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25);const ch=(e&f)^(~e&g);const t1=(h+S1+ch+K[t]+w[t])|0;const S0=rr(a,2)^rr(a,13)^rr(a,22);const mj=(a&bb)^(a&c)^(bb&c);const t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}
+    H=[(H[0]+a)|0,(H[1]+bb)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("");
+}
+let kelasAktif = "Kelas 10";
+let terbuka = false;
+let progres = {};
+let sesi = null;
+try { terbuka = localStorage.getItem("mathsma_terbuka") === "1"; } catch(e){}
+try { progres = JSON.parse(localStorage.getItem("mathsma_progres") || "{}"); } catch(e){ progres = {}; }
+const app = document.getElementById("app");
+function simpan(){ try { localStorage.setItem("mathsma_progres", JSON.stringify(progres)); localStorage.setItem("mathsma_terbuka", terbuka ? "1" : "0"); } catch(e){} }
+function esc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function topikKelas(k){ return DATA.topik.filter(t => t.kelas === k); }
+function soalTopik(k,t){ return DATA.soal.filter(s => s.kelas === k && s.topik === t); }
+function gratisTopik(k,t){ return DATA.gratis_topik[k] === t; }
+function acak(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function tampilBeranda(){
+  let h = `<div class="fakta"><b>Tips ${esc(kelasAktif)}:</b> ${esc(FAKTA[kelasAktif])}</div>`;
+  h += `<div class="kelas-row">${KELAS.map(k=>`<button class="kelas-btn ${k===kelasAktif?"aktif":""}" onclick="pilihKelas('${k}')">${k}</button>`).join("")}</div>`;
+  h += `<button class="btn" onclick="mulaiTryout()">⚡ Tryout Mini Gratis (9 soal campuran)</button>`;
+  topikKelas(kelasAktif).forEach(t=>{
+    const kunci = !gratisTopik(kelasAktif,t.nama) && !terbuka;
+    const p = progres[kelasAktif+"|"+t.nama];
+    const n = soalTopik(kelasAktif,t.nama).length;
+    h += `<button class="topik" onclick="bukaTopik('${esc(t.nama)}')"><span><b>${esc(t.nama)}</b><span class="kecil">${t.rumus.length} kartu Rumus Kunci · ${n} soal${p!==undefined?` · skor terbaik ${p}%`:""}</span>${p!==undefined?`<span class="bar"><i class="${p>=75?"":(p>=50?"sedang":"rendah")}" style="width:${p}%"></i></span>`:""}</span><span class="pil ${kunci?"kunci":"gratis"}">${kunci?"🔒 Terkunci":"Gratis"}</span></button>`;
+  });
+  h += `<div class="card"><h2 style="margin-top:0">🔓 Buka Semua Topik</h2>`;
+  if (terbuka){
+    h += `<p class="pesan ok">Kode akses aktif. Semua topik terbuka. Selamat berlatih!</p>`;
+  } else {
+    h += `<p class="harga">Paket penuh <b>${HARGA}</b> sekali bayar</p>
+    <a class="beli" href="${LINK_BELI}" target="_blank" rel="noopener">Beli Kode Akses</a>
+    <input type="text" id="inpKode" placeholder="Masukkan kode akses" autocomplete="off">
+    <button class="btn sekunder" onclick="cekKode()">Buka dengan Kode</button>
+    <p class="pesan" id="pesanKode"></p>`;
+  }
+  h += `</div><button class="btn sekunder" onclick="tampilAnalisis()">📊 Lihat Kemajuanku</button>`;
+  app.innerHTML = h;
+}
+function pilihKelas(k){ kelasAktif = k; tampilBeranda(); }
+async function cekKode(){
+  const inp = document.getElementById("inpKode"); const pesan = document.getElementById("pesanKode");
+  const kode = (inp.value || "").trim().toUpperCase();
+  if (!kode){ pesan.textContent = "Isi kode akses dulu ya."; pesan.className = "pesan gagal"; return; }
+  const h = await sha256hex(kode);
+  if (KODE_HASH.includes(h)){ terbuka = true; simpan(); tampilBeranda(); }
+  else { pesan.textContent = "Kode tidak cocok. Periksa lagi tulisannya."; pesan.className = "pesan gagal"; }
+}
+function bukaTopik(t){
+  if (!gratisTopik(kelasAktif,t) && !terbuka){ tampilBeranda(); const el=document.getElementById("inpKode"); if(el) el.focus(); return; }
+  const topik = topikKelas(kelasAktif).find(x=>x.nama===t);
+  let h = `<div class="card"><p class="progres-teks">${esc(kelasAktif)}</p><h2 style="margin:4px 0">${esc(t)}</h2><p class="note">Pelajari Rumus Kunci berikut, lalu kerjakan latihannya.</p></div>`;
+  topik.rumus.forEach(r=>{ h += `<div class="rumus"><b>📌 ${esc(r.judul)}</b><br><span class="isi">${esc(r.isi)}</span></div>`; });
+  h += `<button class="btn" onclick="mulaiTopik('${esc(t)}')">Mulai Latihan (5 soal)</button><button class="btn sekunder" onclick="tampilBeranda()">Kembali ke Beranda</button>`;
+  app.innerHTML = h;
+}
+function mulaiTopik(t){
+  sesi = {judul: kelasAktif + " — " + t, soal: soalTopik(kelasAktif,t), idx: 0, benar: 0, kunci: kelasAktif+"|"+t, jawabUser: []};
+  tampilSoal();
+}
+function mulaiTryout(){
+  let campur = [];
+  KELAS.forEach(k=>{
+    const bebas = DATA.soal.filter(s=>s.kelas===k && (gratisTopik(k,s.topik) || terbuka));
+    campur = campur.concat(acak(bebas).slice(0,3));
+  });
+  sesi = {judul: "Tryout Mini Campuran", soal: acak(campur), idx: 0, benar: 0, kunci: null, jawabUser: []};
+  tampilSoal();
+}
+function tampilSoal(){
+  const q = sesi.soal[sesi.idx];
+  let h = `<div class="card"><p class="progres-teks">${esc(sesi.judul)} · Soal ${sesi.idx+1} dari ${sesi.soal.length}</p>
+  <div class="bar"><i style="width:${Math.round(sesi.idx/sesi.soal.length*100)}%"></i></div>
+  <p class="soal-teks">${esc(q.soal)}</p>`;
+  q.pilihan.forEach((p,i)=>{ h += `<button class="opsi" id="opsi${i}" onclick="jawab(${i})">${"ABCD"[i]}. ${esc(p)}</button>`; });
+  h += `<div id="umpan"></div></div>`;
+  app.innerHTML = h;
+}
+function jawab(i){
+  const q = sesi.soal[sesi.idx];
+  sesi.jawabUser.push(i);
+  const benar = i === q.jawaban;
+  if (benar) sesi.benar++;
+  q.pilihan.forEach((p,j)=>{
+    const el = document.getElementById("opsi"+j);
+    el.disabled = true;
+    if (j === q.jawaban) el.classList.add("benar");
+    else if (j === i) el.classList.add("salah");
+  });
+  const u = document.getElementById("umpan");
+  u.innerHTML = `<div class="bahas"><b>${benar?"✅ Benar!":"❌ Belum tepat."}</b> Jawaban: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])}<br>${esc(q.pembahasan)}</div>
+  <button class="btn" onclick="lanjut()">${sesi.idx+1 < sesi.soal.length ? "Soal Berikutnya" : "Lihat Hasil"}</button>`;
+}
+function lanjut(){ sesi.idx++; if (sesi.idx < sesi.soal.length) tampilSoal(); else selesai(); }
+function selesai(){
+  const total = sesi.soal.length;
+  const nilai = Math.round(sesi.benar/total*100);
+  if (sesi.kunci){
+    const lama = progres[sesi.kunci] || 0;
+    if (nilai > lama) progres[sesi.kunci] = nilai;
+    simpan();
+  }
+  let h = `<div class="card"><h2 style="text-align:center;margin-top:0">${esc(sesi.judul)}</h2>
+  <div class="skor-besar">${nilai}</div>
+  <p style="text-align:center">Benar ${sesi.benar} dari ${total} soal</p>`;
+  sesi.soal.forEach((q,i)=>{
+    const u = sesi.jawabUser[i];
+    h += `<div class="review"><b>${i+1}. ${u===q.jawaban?"✅":"❌"}</b> ${esc(q.soal)}<br><span class="note">Jawaban benar: ${"ABCD"[q.jawaban]}. ${esc(q.pilihan[q.jawaban])} — ${esc(q.pembahasan)}</span></div>`;
+  });
+  h += `<button class="btn" onclick="tampilBeranda()">Kembali ke Beranda</button></div>`;
+  app.innerHTML = h;
+}
+function tampilAnalisis(){
+  let h = `<div class="card"><h2 style="margin-top:0">📊 Kemajuanku</h2><p class="note">Skor terbaik di tiap topik. Bar merah atau kuning artinya topik itu perlu diulang.</p></div>`;
+  KELAS.forEach(k=>{
+    h += `<div class="card"><h3 style="margin-top:0">${esc(k)}</h3>`;
+    topikKelas(k).forEach(t=>{
+      const p = progres[k+"|"+t.nama];
+      h += `<p style="margin:10px 0 2px"><b>${esc(t.nama)}</b> — ${p===undefined?"belum dikerjakan":p+"%"}</p>${p!==undefined?`<div class="bar"><i class="${p>=75?"":(p>=50?"sedang":"rendah")}" style="width:${p}%"></i></div>`:""}`;
+    });
+    h += `</div>`;
+  });
+  h += `<button class="btn" onclick="tampilBeranda()">Kembali ke Beranda</button>`;
+  app.innerHTML = h;
+}
+tampilBeranda();
+if ("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+</script>
+</body>
+</html>
